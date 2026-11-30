@@ -1,6 +1,6 @@
 {
   "name": "@m-d-b-code/mcp-kit",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Shared runtime of MCP servers behind a gateway: authenticated stateless HTTP transport, env config, logging and job-run reporting",
   "keywords": [
     "mcp",

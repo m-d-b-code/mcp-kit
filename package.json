@@ -1,6 +1,6 @@
 {
   "name": "mcp-kit-workspace",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "private": true,
   "description": "Monorepo of @m-d-b-code/mcp-kit (runtime) and @m-d-b-code/mcp-kit-dev (tooling)",
   "license": "MIT",

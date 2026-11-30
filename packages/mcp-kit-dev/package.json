@@ -1,6 +1,6 @@
 {
   "name": "@m-d-b-code/mcp-kit-dev",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Shared development setup of MCP server projects: ESLint config, Vitest setup with an offline guard, Knip config and base tsconfig",
   "keywords": [
     "mcp",
