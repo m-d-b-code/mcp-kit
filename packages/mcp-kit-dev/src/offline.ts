@@ -2,7 +2,7 @@
 // the project's fake upstream runs. A test that forgot to inject the fake origin fails here
 // instead of hitting the real service, with the developer's credentials.
 //
-// Wired by `mcpVitestConfig`, or by hand: `setupFiles: ["@m-d-b-code/mcp-kit/offline"]`.
+// Wired by `mcpVitestConfig`, or by hand: `setupFiles: ["@m-d-b-code/mcp-kit-dev/offline"]`.
 
 import { inject } from "vitest";
 
@@ -21,7 +21,7 @@ globalThis.fetch = async (input, init) => {
   const url = input instanceof Request ? input.url : String(input);
   const host = URL.canParse(url) ? new URL(url).hostname : url;
   if (!LOOPBACK.has(host)) {
-    throw new Error(`offline test: request to ${url} refused (@m-d-b-code/mcp-kit/offline)`);
+    throw new Error(`offline test: request to ${url} refused (@m-d-b-code/mcp-kit-dev/offline)`);
   }
   return realFetch(input, init);
 };

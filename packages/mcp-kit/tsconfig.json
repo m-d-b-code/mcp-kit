@@ -1,0 +1,5 @@
+{
+  "extends": "@m-d-b-code/mcp-kit-dev/tsconfig.json",
+  // No source maps in the package: Vite warns on every map comment whose file is not shipped.
+  "compilerOptions": { "declaration": true, "sourceMap": false }
+}

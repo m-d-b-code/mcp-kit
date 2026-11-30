@@ -1,0 +1,71 @@
+{
+  "name": "@m-d-b-code/mcp-kit",
+  "version": "0.4.1",
+  "description": "Shared runtime of MCP servers behind a gateway: authenticated stateless HTTP transport, env config, logging and job-run reporting",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "gateway",
+    "streamable-http"
+  ],
+  "homepage": "https://github.com/m-d-b-code/mcp-kit#readme",
+  "bugs": {
+    "url": "https://github.com/m-d-b-code/mcp-kit/issues"
+  },
+  "license": "MIT",
+  "author": "m-d-b-code",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-d-b-code/mcp-kit.git",
+    "directory": "packages/mcp-kit"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol.d.ts",
+      "default": "./dist/protocol.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "lint": "eslint . --max-warnings 0",
+    "knip": "knip",
+    "check": "npm run typecheck && npm run lint && npm run knip && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "@modelcontextprotocol/node": "^2.0.0",
+    "@modelcontextprotocol/server": "^2.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@m-d-b-code/mcp-kit-dev": "*",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@types/node": "^26.5.1",
+    "@vitest/eslint-plugin": "^1.6.28",
+    "eslint": "^10.10.0",
+    "eslint-plugin-regexp": "^3.3.3",
+    "knip": "^6.47.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.70.0",
+    "vitest": "^5.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

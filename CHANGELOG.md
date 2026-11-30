@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.0
+
+Breaking: the tooling leaves `@m-d-b-code/mcp-kit` for a new package, `@m-d-b-code/mcp-kit-dev`.
+
+The kit declared ESLint, Vitest and Knip as optional peer dependencies. In a project that has them
+as dev dependencies, npm marks them `devOptional` and keeps them in `npm ci --omit=dev`: every
+project's production image carried its lint and test tooling. `@m-d-b-code/mcp-kit` now peers on
+the MCP SDK alone; the tooling is in `@m-d-b-code/mcp-kit-dev`, a dev dependency, so none of it
+reaches production.
+
+- `@m-d-b-code/mcp-kit`: `.` and `/protocol`, unchanged.
+- `@m-d-b-code/mcp-kit-dev`: `/eslint`, `/vitest`, `/offline`, `/knip` and `/tsconfig.json`,
+  unchanged apart from their name. ESLint, `@eslint/js`, `typescript-eslint`,
+  `eslint-plugin-regexp`, `@vitest/eslint-plugin`, Vitest and Knip are now required peers.
+
+Migrating a project:
+
+1. `npm install --save-dev @m-d-b-code/mcp-kit-dev`, and `@m-d-b-code/mcp-kit@^0.5.0`.
+2. Replace `@m-d-b-code/mcp-kit/` with `@m-d-b-code/mcp-kit-dev/` in `tsconfig.json`,
+   `eslint.config.js`, `vitest.config.ts` and `knip.config.ts`.
+
 ## 0.4.1
 
 - `mcp-project.yml` no longer caps the job's permissions at `contents: read`: `commit-status`
