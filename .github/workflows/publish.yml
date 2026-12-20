@@ -5,12 +5,21 @@ name: Publish
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to retry
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   publish:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Trusted publishing: npm trusts this workflow of this repository through OIDC, no npm token is
@@ -19,8 +28,11 @@ jobs:
       contents: read
       id-token: write
     steps:
+      - name: Require a release tag
+        run: '[[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: refs/tags/${{ env.TAG }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -28,8 +40,6 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
       - name: Tag matches every package.json
-        env:
-          TAG: ${{ github.ref_name }}
         run: |
           for manifest in package.json packages/*/package.json; do
             test "$TAG" = "v$(node -p "require('./$manifest').version")" || {
@@ -43,11 +53,13 @@ jobs:
       # A version already on npm is skipped, so a run that failed halfway can be rerun as is.
       - name: Publish
         run: |
+          status=0
           for dir in packages/mcp-kit-dev packages/mcp-kit; do
             spec=$(node -p "const p = require('./$dir/package.json'); p.name + '@' + p.version")
             if npm view "$spec" version >/dev/null 2>&1; then
               echo "$spec is already published"
             else
-              npm publish --workspace "$dir"
+              npm publish --workspace "$dir" || status=1
             fi
           done
+          exit "$status"
