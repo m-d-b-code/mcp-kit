@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.1
 
 - Add optional local gateway search through `@m-d-b-code/mcp-kit/search`.
 
