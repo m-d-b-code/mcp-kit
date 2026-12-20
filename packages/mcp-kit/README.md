@@ -114,3 +114,27 @@ Semantic versioning, released together with its sibling package under one versio
 ## License
 
 [MIT](LICENSE)
+
+## Optional local search
+
+When the gateway reserves `homelab_search_v1` for private discovery, opt in inside your server
+factory using the separate search entry point. Skip registration if you have no local records.
+
+```ts
+import { registerSearch } from "@m-d-b-code/mcp-kit/search";
+
+registerSearch(server, (query, take) =>
+  store.find(query, take).map(({ id, title, summary }) => ({
+    id,
+    title,
+    snippet: summary,
+    open: { tool: "detail", args: { id } },
+  })),
+);
+```
+
+The callback receives a trimmed query and **take = requested limit + 1** (at most 21).
+Return up to that many distinct, ranked hits, synchronously or asynchronously. The kit trims the
+extra hit and sets `more`. Return an empty array for no matches and throw on failure.
+Choose stable identifiers and safe excerpts. Omit optional ISO dates and local read-only links
+when unavailable. Keep queries and excerpts out of logs. Never sync or fetch remote data here.

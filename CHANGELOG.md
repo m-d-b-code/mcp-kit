@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add optional local gateway search through `@m-d-b-code/mcp-kit/search`.
+
 ## 0.5.0
 
 Breaking: the tooling leaves `@m-d-b-code/mcp-kit` for a new package, `@m-d-b-code/mcp-kit-dev`.
