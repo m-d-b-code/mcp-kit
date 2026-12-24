@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Add optional notifications through `@m-d-b-code/mcp-kit/notices`: a server declares its topics and
+  its current notices, the gateway sends them. Nothing changes for a project that does not use it.
+
 ## 0.5.1
 
 - Add optional local gateway search through `@m-d-b-code/mcp-kit/search`.

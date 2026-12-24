@@ -138,3 +138,29 @@ Return up to that many distinct, ranked hits, synchronously or asynchronously. T
 extra hit and sets `more`. Return an empty array for no matches and throw on failure.
 Choose stable identifiers and safe excerpts. Omit optional ISO dates and local read-only links
 when unavailable. Keep queries and excerpts out of logs. Never sync or fetch remote data here.
+
+## Optional notifications
+
+When the gateway sends notifications for its projects, declare the topics and what there is to say.
+Skip registration if the server has nothing to announce.
+
+```ts
+import { registerNotices } from "@m-d-b-code/mcp-kit/notices";
+
+registerNotices(server, [{ id: "arrival", title: "Parcel arrived" }], () =>
+  store.arrivedSince(yesterday()).map((parcel) => ({
+    id: `arrival-${parcel.id}`,
+    topic: "arrival",
+    title: `${parcel.sender}: ready to collect`,
+    lines: [parcel.shop, `Until ${parcel.deadline}`],
+    at: parcel.arrivedAt,
+    until: parcel.deadlineAt,
+  })),
+);
+```
+
+The callback returns the **current** notices, not only the new ones: the gateway polls it every few
+minutes, announces each `id` once and handles devices, choices and retries. So an `id` is stable
+and never reused, and a notice stays listed for a few hours. Read local data only, since a poll must
+change nothing. Put the news in the title and one fact per line; long texts are cut. Never put a
+secret in a notice: it shows on a lock screen.

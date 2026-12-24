@@ -36,6 +36,10 @@
       "types": "./dist/search.d.ts",
       "default": "./dist/search.js"
     },
+    "./notices": {
+      "types": "./dist/notices.d.ts",
+      "default": "./dist/notices.js"
+    },
     "./protocol": {
       "types": "./dist/protocol.d.ts",
       "default": "./dist/protocol.js"
