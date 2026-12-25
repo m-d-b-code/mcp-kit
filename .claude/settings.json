@@ -9,5 +9,20 @@
       "Bash(git stash clear*)",
       "Bash(npm publish*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/cloud-setup.sh",
+            "timeout": 600,
+            "statusMessage": "Preparing the cloud container…"
+          }
+        ]
+      }
+    ]
   }
 }
